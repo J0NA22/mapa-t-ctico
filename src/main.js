@@ -41,23 +41,41 @@ let objectContainers = []; // Contenedores de categorías actuales (para limpiar
 
 // Cargar objetos de un mapa y reconstruir el sidebar de capas
 async function loadMapObjects(sprite, mapName) {
-    // Eliminar contenedores de objetos del mapa anterior
-    objectContainers.forEach(c => {
-        if (c.parent) engine.world.removeChild(c);
-        c.destroy({ children: true });
-    });
-    objectContainers = [];
+    // Capturar contenedores actuales para destruirlos después
+    const previousContainers = Array.from(layerManager.layers.values());
 
     layerManager.layers.clear();
 
-    const { categoryContainers, objectCounts } = await loadObjects(
+    const { categoryContainers, objectCounts, hasData } = await loadObjects(
         engine.app, engine.world, sprite.width, sprite.height, MAPS[mapName].json
     );
 
-    categoryContainers.forEach((container, name) => {
-        layerManager.addLayer(name, container);
-        objectContainers.push(container);
-    });
+    if (!hasData) {
+        // JSON sin datos: limpiar todas las capas del mundo
+        previousContainers.forEach((container) => {
+            if (container.parent) {
+                engine.world.removeChild(container);
+                container.destroy();
+            }
+        });
+        layerManager.layers.clear();
+        // Limpiar categoryContainers y objectContainers para que el sidebar no muestre botones fantasma
+        categoryContainers.clear();
+        objectContainers = [];
+        console.log('No hay capas para cargar: JSON vacío');
+    } else {
+        // Destruir contenedores del mapa anterior antes de añadir los nuevos
+        previousContainers.forEach((container) => {
+            if (container.parent) {
+                engine.world.removeChild(container);
+                container.destroy();
+            }
+        });
+        categoryContainers.forEach((container, name) => {
+            layerManager.addLayer(name, container);
+            objectContainers.push(container);
+        });
+    }
 
     const allLayersForSidebar = new Map(categoryContainers);
     createSidebar(layerManager, allLayersForSidebar, objectCounts, switchMap, currentMapName);
@@ -84,7 +102,7 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
     const drawingTool = new DrawingTool(engine.world, historyManager);
     const shapeTools = new ShapeTools(engine.world, historyManager);
     const zonesTool = new ZonesTool(engine.world, sprite.width, sprite.height, historyManager);
-    const airplaneTool = new AirplaneTool(engine.world, historyManager);
+    const airplaneTool = new AirplaneTool(engine.world, sprite);
     const rotationTool = new RotationTool(engine.world, historyManager);
     const selectionTool = new SelectionTool(engine.world, historyManager, zonesTool);
     const tacticalTools = new TacticalTools(drawingTool, engine.world, engine.app, sprite);
@@ -100,7 +118,7 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
         tacticalTools,
         shapeTools,
         airplaneTool,
-    rotationTool,
+        rotationTool,
         selectionTool,
         zonesTool,
         historyManager
@@ -156,7 +174,6 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
     });
     engine.app.stage.on('pointermove', (e) => {
         if (!isDrawing) return;
-        if (e.target && e.target !== engine.world && !engine.world.contains(e.target)) return;
         const pos = e.data.getLocalPosition(engine.world);
         drawingTool.draw(pos.x, pos.y);
     });

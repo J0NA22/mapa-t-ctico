@@ -85,6 +85,7 @@ export function createSidebar(layerManager, categoryMap, objectCounts, onMapChan
     };
 
     for (const catName of categoryMap.keys()) {
+        const container = categoryMap.get(catName);
         const hasCount = objectCounts[catName] !== undefined;
         const label = catName.charAt(0).toUpperCase() + catName.slice(1);
         const btn = document.createElement('button');
@@ -93,13 +94,15 @@ export function createSidebar(layerManager, categoryMap, objectCounts, onMapChan
             : label;
         btn.style.width = '100%';
 
-        let visible = true;
+        let visible = container ? container.visible : true;
         btn.onclick = () => {
             visible = !visible;
             layerManager.toggleLayer(catName);
             btn.style.opacity = visible ? '1' : '0.5';
             btn.style.borderColor = visible ? '#444' : 'transparent';
         };
+        btn.style.opacity = visible ? '1' : '0.5';
+        btn.style.borderColor = visible ? '#444' : 'transparent';
         layersContainer.appendChild(btn);
     }
 

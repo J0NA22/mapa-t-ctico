@@ -32,6 +32,23 @@ export function setupFullscreen() {
 }
 
 /**
+ * Aplica el mismo tamaño a todos los botones principales del sidebar.
+ */
+function aplicarEstiloSidebar(btn) {
+    Object.assign(btn.style, {
+        boxSizing: 'border-box',
+        width: '100%',
+        height: '44px',
+        minHeight: '44px',
+        margin: '0',
+        padding: '0 12px',
+        fontSize: '15px',
+        fontWeight: 'bold',
+        textAlign: 'left'
+    });
+}
+
+/**
  * Crea la barra de herramientas táctica unificada.
  */
 export function createToolbar({
@@ -46,6 +63,15 @@ export function createToolbar({
 }) {
     const toolbarSection = document.getElementById('toolbar-section');
     toolbarSection.innerHTML = '';
+
+    // Sin relleno lateral, para que tenga el mismo ancho que las secciones de arriba
+    Object.assign(toolbarSection.style, {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+        padding: '0',
+        margin: '0'
+    });
 
     let activeToolName = null;
     const toolButtons = {};
@@ -197,8 +223,7 @@ export function createToolbar({
     const historyRow = document.createElement('div');
     historyRow.style.display = 'flex';
     historyRow.style.gap = '6px';
-    historyRow.style.marginBottom = '8px';
-    toolbarSection.appendChild(historyRow);
+    historyRow.style.width = '100%';
 
     const btnUndo = document.createElement('button');
     btnUndo.textContent = '↶ Deshacer';
@@ -334,6 +359,28 @@ export function createToolbar({
     btnExport.textContent = 'Exportar PNG';
     btnExport.onclick = () => tacticalTools.exportToPNG();
     toolbarSection.appendChild(btnExport);
+
+    // "Restablecer vista" y "Pantalla Completa" se crean fuera de esta función.
+    // Se espera un ciclo para que existan, se mueven en orden y al final
+    // se coloca la fila de Deshacer / Rehacer.
+    setTimeout(() => {
+        const botones = Array.from(document.querySelectorAll('button'));
+
+        ['restablecer vista', 'pantalla completa'].forEach(texto => {
+            const btn = botones.find(b => b.textContent.trim().toLowerCase() === texto);
+            if (btn) toolbarSection.appendChild(btn);
+            else console.warn(`No se encontró el botón "${texto}"`);
+        });
+
+        toolbarSection.appendChild(historyRow);
+
+        document
+            .querySelectorAll('#toolbar-section button, .sidebar-dropdown-btn')
+            .forEach(aplicarEstiloSidebar);
+
+        // Deshacer y Rehacer comparten la fila, con el texto centrado
+        [btnUndo, btnRedo].forEach(b => (b.style.textAlign = 'center'));
+    }, 0);
 
     // Atajos de teclado (Ctrl+Z, Ctrl+Y, D)
     window.addEventListener('keydown', (e) => {

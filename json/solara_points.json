@@ -1,13 +1,767 @@
+
 {
   "map_id": 5,
   "map_name": "Solara",
   "layer_id": 0,
   "counts": {
-    "tiendas": 0,
-    "corazones": 0,
-    "arsenales": 0
+    "tiendas": 16,
+    "corazones": 13,
+    "arsenales": 5,
+    "vehiculos": 47,
+    "lanzaderas": 0,
+    "armeros": 25
   },
-  "tiendas": [],
-  "corazones": [],
-  "arsenales": []
+  "tiendas": [
+    {
+      "name": "Tienda (1)",
+      "source_scene": "replay",
+      "x": 119.45,
+      "y": 13.204,
+      "z": 210.09
+    },
+    {
+      "name": "Tienda (2)",
+      "source_scene": "replay",
+      "x": -515.708,
+      "y": 70.779,
+      "z": 156.426
+    },
+    {
+      "name": "Tienda (3)",
+      "source_scene": "replay",
+      "x": 613.723,
+      "y": 23.671,
+      "z": 148.776
+    },
+    {
+      "name": "Tienda (4)",
+      "source_scene": "replay",
+      "x": -348.14,
+      "y": 27.455,
+      "z": -380.0
+    },
+    {
+      "name": "Tienda (5)",
+      "source_scene": "replay",
+      "x": -79.106,
+      "y": 40.02,
+      "z": -164.482
+    },
+    {
+      "name": "Tienda (6)",
+      "source_scene": "replay",
+      "x": 142.44,
+      "y": 73.421,
+      "z": -151.66
+    },
+    {
+      "name": "Tienda (7)",
+      "source_scene": "replay",
+      "x": 218.434,
+      "y": 25.505,
+      "z": 483.141
+    },
+    {
+      "name": "Tienda (8)",
+      "source_scene": "replay",
+      "x": 477.66,
+      "y": 57.01,
+      "z": 452.55
+    },
+    {
+      "name": "Tienda (9)",
+      "source_scene": "replay",
+      "x": 61.96,
+      "y": 20.356,
+      "z": -580.38
+    },
+    {
+      "name": "Tienda (10)",
+      "source_scene": "replay",
+      "x": 541.127,
+      "y": 14.788,
+      "z": -485.93
+    },
+    {
+      "name": "Tienda (11)",
+      "source_scene": "replay",
+      "x": -166.064,
+      "y": 53.663,
+      "z": 146.313
+    },
+    {
+      "name": "Tienda (12)",
+      "source_scene": "replay",
+      "x": -285.565,
+      "y": 13.21,
+      "z": 361.742
+    },
+    {
+      "name": "Tienda (13)",
+      "source_scene": "replay",
+      "x": 331.273,
+      "y": 29.226,
+      "z": -256.58
+    },
+    {
+      "name": "Tienda (14)",
+      "source_scene": "replay",
+      "x": 616.973,
+      "y": 11.377,
+      "z": -192.881
+    },
+    {
+      "name": "Tienda (15)",
+      "source_scene": "replay",
+      "x": -309.86,
+      "y": 28.544,
+      "z": -4.05
+    },
+    {
+      "name": "Tienda (16)",
+      "source_scene": "replay",
+      "x": -60.737,
+      "y": 20.541,
+      "z": 576.356
+    }
+  ],
+  "corazones": [
+    {
+      "name": "RevivePoint (1)",
+      "source_scene": "replay",
+      "x": 580.16,
+      "y": 14.63,
+      "z": -402.18
+    },
+    {
+      "name": "RevivePoint (2)",
+      "source_scene": "replay",
+      "x": 24.62,
+      "y": 20.403,
+      "z": -529.03
+    },
+    {
+      "name": "RevivePoint (3)",
+      "source_scene": "replay",
+      "x": -111.5,
+      "y": 71.68,
+      "z": 9.74
+    },
+    {
+      "name": "RevivePoint (4)",
+      "source_scene": "replay",
+      "x": 509.18,
+      "y": 54.47,
+      "z": 460.9
+    },
+    {
+      "name": "RevivePoint (5)",
+      "source_scene": "replay",
+      "x": -161.11,
+      "y": 17.95,
+      "z": 585.19
+    },
+    {
+      "name": "RevivePoint (6)",
+      "source_scene": "replay",
+      "x": 352.53,
+      "y": 26.82,
+      "z": -241.35
+    },
+    {
+      "name": "RevivePoint (7)",
+      "source_scene": "replay",
+      "x": -405.39,
+      "y": 33.71,
+      "z": -199.06
+    },
+    {
+      "name": "RevivePoint (8)",
+      "source_scene": "replay",
+      "x": 228.03,
+      "y": 39.53,
+      "z": 11.36
+    },
+    {
+      "name": "RevivePoint (9)",
+      "source_scene": "replay",
+      "x": 417.61,
+      "y": 16.76,
+      "z": 144.79
+    },
+    {
+      "name": "RevivePoint (10)",
+      "source_scene": "replay",
+      "x": -155.5,
+      "y": 20.52,
+      "z": 358.9
+    },
+    {
+      "name": "RevivePoint (11)",
+      "source_scene": "replay",
+      "x": -527.82,
+      "y": 69.54,
+      "z": 90.5
+    },
+    {
+      "name": "RevivePoint (12)",
+      "source_scene": "replay",
+      "x": 114.1,
+      "y": 13.26,
+      "z": 286.32
+    },
+    {
+      "name": "RevivePoint (13)",
+      "source_scene": "replay",
+      "x": -106.59,
+      "y": 30.06,
+      "z": -274.47
+    }
+  ],
+  "arsenales": [
+    {
+      "name": "Arsenal (1)",
+      "source_scene": "replay",
+      "x": 152.355,
+      "y": 37.13,
+      "z": -374.616
+    },
+    {
+      "name": "Arsenal (2)",
+      "source_scene": "replay",
+      "x": 319.845,
+      "y": 16.379,
+      "z": 270.558
+    },
+    {
+      "name": "Arsenal (3)",
+      "source_scene": "replay",
+      "x": 366.026,
+      "y": 20.3,
+      "z": -54.501
+    },
+    {
+      "name": "Arsenal (4)",
+      "source_scene": "replay",
+      "x": -65.12,
+      "y": 29.86,
+      "z": 255.44
+    },
+    {
+      "name": "Arsenal (5)",
+      "source_scene": "replay",
+      "x": -444.835,
+      "y": 32.909,
+      "z": -168.964
+    }
+  ],
+  "vehiculos": [
+    {
+      "name": "Vehiculo (1)",
+      "source_scene": "replay",
+      "x": 369.741,
+      "y": 42.395,
+      "z": 414.171
+    },
+    {
+      "name": "Vehiculo (2)",
+      "source_scene": "replay",
+      "x": 510.128,
+      "y": 14.958,
+      "z": -452.482
+    },
+    {
+      "name": "Vehiculo (3)",
+      "source_scene": "replay",
+      "x": -254.39,
+      "y": 18.618,
+      "z": 328.872
+    },
+    {
+      "name": "Vehiculo (4)",
+      "source_scene": "replay",
+      "x": -3.554,
+      "y": 20.84,
+      "z": -535.768
+    },
+    {
+      "name": "Vehiculo (5)",
+      "source_scene": "replay",
+      "x": -86.317,
+      "y": 20.277,
+      "z": 558.75
+    },
+    {
+      "name": "Vehiculo (6)",
+      "source_scene": "replay",
+      "x": -40.035,
+      "y": 21.362,
+      "z": 567.729
+    },
+    {
+      "name": "Vehiculo (7)",
+      "source_scene": "replay",
+      "x": 54.093,
+      "y": 51.639,
+      "z": -52.331
+    },
+    {
+      "name": "Vehiculo (8)",
+      "source_scene": "replay",
+      "x": -330.613,
+      "y": 28.065,
+      "z": -334.934
+    },
+    {
+      "name": "Vehiculo (9)",
+      "source_scene": "replay",
+      "x": 596.91,
+      "y": 23.99,
+      "z": 63.61
+    },
+    {
+      "name": "Vehiculo (10)",
+      "source_scene": "replay",
+      "x": -27.288,
+      "y": 19.141,
+      "z": -590.828
+    },
+    {
+      "name": "Vehiculo (11)",
+      "source_scene": "replay",
+      "x": -96.887,
+      "y": 19.559,
+      "z": 501.744
+    },
+    {
+      "name": "Vehiculo (12)",
+      "source_scene": "replay",
+      "x": 325.29,
+      "y": 18.87,
+      "z": 5.766
+    },
+    {
+      "name": "Vehiculo (13)",
+      "source_scene": "replay",
+      "x": 347.902,
+      "y": 27.032,
+      "z": -320.951
+    },
+    {
+      "name": "Vehiculo (14)",
+      "source_scene": "replay",
+      "x": -308.212,
+      "y": 28.457,
+      "z": -375.279
+    },
+    {
+      "name": "Vehiculo (15)",
+      "source_scene": "replay",
+      "x": 68.593,
+      "y": 31.613,
+      "z": -390.877
+    },
+    {
+      "name": "Vehiculo (16)",
+      "source_scene": "replay",
+      "x": 366.627,
+      "y": 41.976,
+      "z": 561.483
+    },
+    {
+      "name": "Vehiculo (17)",
+      "source_scene": "replay",
+      "x": -370.417,
+      "y": 35.432,
+      "z": 485.922
+    },
+    {
+      "name": "Vehiculo (18)",
+      "source_scene": "replay",
+      "x": -5.806,
+      "y": 33.087,
+      "z": -141.065
+    },
+    {
+      "name": "Vehiculo (19)",
+      "source_scene": "replay",
+      "x": -69.518,
+      "y": 69.85,
+      "z": 13.414
+    },
+    {
+      "name": "Vehiculo (20)",
+      "source_scene": "replay",
+      "x": -383.205,
+      "y": 40.249,
+      "z": 105.903
+    },
+    {
+      "name": "Vehiculo (21)",
+      "source_scene": "replay",
+      "x": 167.656,
+      "y": 45.702,
+      "z": -352.484
+    },
+    {
+      "name": "Vehiculo (22)",
+      "source_scene": "replay",
+      "x": 130.675,
+      "y": 35.006,
+      "z": -385.35
+    },
+    {
+      "name": "Vehiculo (23)",
+      "source_scene": "replay",
+      "x": 572.528,
+      "y": 12.754,
+      "z": -189.658
+    },
+    {
+      "name": "Vehiculo (24)",
+      "source_scene": "replay",
+      "x": 8.669,
+      "y": 21.25,
+      "z": 511.676
+    },
+    {
+      "name": "Vehiculo (25)",
+      "source_scene": "replay",
+      "x": -85.481,
+      "y": 25.492,
+      "z": 278.395
+    },
+    {
+      "name": "Vehiculo (26)",
+      "source_scene": "replay",
+      "x": 301.703,
+      "y": 17.064,
+      "z": 294.659
+    },
+    {
+      "name": "Vehiculo (27)",
+      "source_scene": "replay",
+      "x": 158.195,
+      "y": 19.852,
+      "z": -589.309
+    },
+    {
+      "name": "Vehiculo (28)",
+      "source_scene": "replay",
+      "x": -80.783,
+      "y": 54.655,
+      "z": 138.128
+    },
+    {
+      "name": "Vehiculo (29)",
+      "source_scene": "replay",
+      "x": 200.657,
+      "y": 22.463,
+      "z": 457.756
+    },
+    {
+      "name": "Vehiculo (30)",
+      "source_scene": "replay",
+      "x": 475.932,
+      "y": 30.624,
+      "z": -166.334
+    },
+    {
+      "name": "Vehiculo (31)",
+      "source_scene": "replay",
+      "x": -205.591,
+      "y": 22.905,
+      "z": 321.886
+    },
+    {
+      "name": "Vehiculo (32)",
+      "source_scene": "replay",
+      "x": -143.585,
+      "y": 18.901,
+      "z": 550.668
+    },
+    {
+      "name": "Vehiculo (33)",
+      "source_scene": "replay",
+      "x": 412.701,
+      "y": 17.218,
+      "z": 171.46
+    },
+    {
+      "name": "Vehiculo (34)",
+      "source_scene": "replay",
+      "x": -45.575,
+      "y": 21.362,
+      "z": 583.848
+    },
+    {
+      "name": "Vehiculo (35)",
+      "source_scene": "replay",
+      "x": 224.095,
+      "y": 22.07,
+      "z": 106.645
+    },
+    {
+      "name": "Vehiculo (36)",
+      "source_scene": "replay",
+      "x": 345.195,
+      "y": 17.163,
+      "z": 302.284
+    },
+    {
+      "name": "Vehiculo (37)",
+      "source_scene": "replay",
+      "x": 446.225,
+      "y": 14.989,
+      "z": -546.997
+    },
+    {
+      "name": "Vehiculo (38)",
+      "source_scene": "replay",
+      "x": 374.539,
+      "y": 26.948,
+      "z": -207.303
+    },
+    {
+      "name": "Vehiculo (39)",
+      "source_scene": "replay",
+      "x": -343.601,
+      "y": 29.109,
+      "z": 33.06
+    },
+    {
+      "name": "Vehiculo (40)",
+      "source_scene": "replay",
+      "x": 512.986,
+      "y": 45.362,
+      "z": 405.681
+    },
+    {
+      "name": "Vehiculo (41)",
+      "source_scene": "replay",
+      "x": 359.244,
+      "y": 17.202,
+      "z": 275.196
+    },
+    {
+      "name": "Vehiculo (42)",
+      "source_scene": "replay",
+      "x": 298.764,
+      "y": 27.988,
+      "z": -383.294
+    },
+    {
+      "name": "Vehiculo (43)",
+      "source_scene": "replay",
+      "x": 179.12,
+      "y": 34.12,
+      "z": -448.752
+    },
+    {
+      "name": "Vehiculo (44)",
+      "source_scene": "replay",
+      "x": -5.566,
+      "y": 44.548,
+      "z": 229.854
+    },
+    {
+      "name": "Vehiculo (45)",
+      "source_scene": "replay",
+      "x": -291.025,
+      "y": 27.643,
+      "z": -457.992
+    },
+    {
+      "name": "Vehiculo (46)",
+      "source_scene": "replay",
+      "x": 255.594,
+      "y": 50.752,
+      "z": -158.334
+    },
+    {
+      "name": "Vehiculo (47)",
+      "source_scene": "replay",
+      "x": -269.812,
+      "y": 29.478,
+      "z": 120.467
+    }
+  ],
+  "lanzaderas": [],
+  "armeros": [
+    {
+      "name": "Armero (1)",
+      "source_scene": "replay",
+      "x": 417.301,
+      "y": 63.56,
+      "z": 538.51
+    },
+    {
+      "name": "Armero (2)",
+      "source_scene": "replay",
+      "x": 468.876,
+      "y": 63.338,
+      "z": 482.535
+    },
+    {
+      "name": "Armero (3)",
+      "source_scene": "replay",
+      "x": 107.964,
+      "y": 20.487,
+      "z": -551.615
+    },
+    {
+      "name": "Armero (4)",
+      "source_scene": "replay",
+      "x": -29.182,
+      "y": 22.606,
+      "z": 584.967
+    },
+    {
+      "name": "Armero (5)",
+      "source_scene": "replay",
+      "x": 619.59,
+      "y": 23.69,
+      "z": 104.16
+    },
+    {
+      "name": "Armero (6)",
+      "source_scene": "replay",
+      "x": -86.999,
+      "y": 20.481,
+      "z": 577.359
+    },
+    {
+      "name": "Armero (7)",
+      "source_scene": "replay",
+      "x": 182.0,
+      "y": 73.391,
+      "z": -147.659
+    },
+    {
+      "name": "Armero (8)",
+      "source_scene": "replay",
+      "x": -432.177,
+      "y": 31.947,
+      "z": -414.418
+    },
+    {
+      "name": "Armero (9)",
+      "source_scene": "replay",
+      "x": 327.31,
+      "y": 34.594,
+      "z": -273.888
+    },
+    {
+      "name": "Armero (10)",
+      "source_scene": "replay",
+      "x": 180.618,
+      "y": 17.723,
+      "z": 234.999
+    },
+    {
+      "name": "Armero (11)",
+      "source_scene": "replay",
+      "x": -185.137,
+      "y": 53.761,
+      "z": 116.003
+    },
+    {
+      "name": "Armero (12)",
+      "source_scene": "replay",
+      "x": -370.739,
+      "y": 31.897,
+      "z": -381.207
+    },
+    {
+      "name": "Armero (13)",
+      "source_scene": "replay",
+      "x": -562.874,
+      "y": 74.573,
+      "z": 100.585
+    },
+    {
+      "name": "Armero (14)",
+      "source_scene": "replay",
+      "x": 663.885,
+      "y": 3.608,
+      "z": -228.912
+    },
+    {
+      "name": "Armero (15)",
+      "source_scene": "replay",
+      "x": 384.2,
+      "y": 35.065,
+      "z": -309.81
+    },
+    {
+      "name": "Armero (16)",
+      "source_scene": "replay",
+      "x": 5.07,
+      "y": 20.889,
+      "z": -514.908
+    },
+    {
+      "name": "Armero (17)",
+      "source_scene": "replay",
+      "x": -133.37,
+      "y": 35.495,
+      "z": -182.115
+    },
+    {
+      "name": "Armero (18)",
+      "source_scene": "replay",
+      "x": 81.186,
+      "y": 13.284,
+      "z": 204.169
+    },
+    {
+      "name": "Armero (19)",
+      "source_scene": "replay",
+      "x": 606.716,
+      "y": 23.691,
+      "z": 176.647
+    },
+    {
+      "name": "Armero (20)",
+      "source_scene": "replay",
+      "x": -118.87,
+      "y": 53.76,
+      "z": 147.93
+    },
+    {
+      "name": "Armero (21)",
+      "source_scene": "replay",
+      "x": -339.944,
+      "y": 21.0,
+      "z": 427.261
+    },
+    {
+      "name": "Armero (22)",
+      "source_scene": "replay",
+      "x": 669.527,
+      "y": 3.008,
+      "z": -182.542
+    },
+    {
+      "name": "Armero (23)",
+      "source_scene": "replay",
+      "x": -318.774,
+      "y": 23.47,
+      "z": 326.286
+    },
+    {
+      "name": "Armero (24)",
+      "source_scene": "replay",
+      "x": 139.511,
+      "y": 73.451,
+      "z": -130.107
+    },
+    {
+      "name": "Armero (25)",
+      "source_scene": "replay",
+      "x": -561.659,
+      "y": 74.564,
+      "z": 174.2
+    }
+  ]
 }

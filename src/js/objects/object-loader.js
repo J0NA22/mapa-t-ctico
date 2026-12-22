@@ -20,31 +20,50 @@ export async function loadObjects(app, worldContainer, mapWidth, mapHeight, json
         const icons = {
             'tiendas': 'icons/shop.png',
             'corazones': 'icons/revival.png',
-            'arsenales': 'icons/arsenal-on.png'
+            'arsenales': 'icons/arsenal-on.png',
+            'vehiculos': 'icons/auto.webp',
+            'lanzaderas': 'icons/lanzadera.png',
+            'armeros': 'icons/estante.png'
+        };
+
+        const scales = {
+            'tiendas': 0.3,
+            'corazones': 0.3,
+            'arsenales': 0.3,
+            'vehiculos': 0.3,
+            'lanzaderas': 0.3,
+            'armeros': 0.1
         };
 
         // Detectar dinámicamente las categorías presentes en el JSON
         const metaKeys = ['map_id', 'map_name', 'layer_id', 'counts'];
         const jsonCategories = Object.keys(data).filter(key => !metaKeys.includes(key));
 
+        const defaultActive = ['tiendas', 'corazones', 'arsenales', 'lanzaderas'];
+
+        let totalObjects = 0;
+
         for (const cat of jsonCategories) {
-            objectCounts[cat] = data[cat].length;
+            const items = Array.isArray(data[cat]) ? data[cat] : [];
+            objectCounts[cat] = items.length;
+            totalObjects += items.length;
             const container = new PIXI.Container();
+            container.visible = defaultActive.includes(cat);
             worldContainer.addChild(container);
             categoryContainers.set(cat, container);
 
             const iconPath = icons[cat] || 'icons/shop.png';
             const texture = await PIXI.Assets.load(iconPath);
-            data[cat].forEach(obj => {
+            items.forEach(obj => {
                 const pos = CoordinateSystem.transform(obj.x, obj.z, mapWidth, mapHeight);
                 const marker = new PIXI.Sprite(texture);
-                marker.anchor.set(0.3);
+                marker.anchor.set(0.5);
                 marker.position.set(pos.x, pos.y);
-                marker.scale.set(0.3);
+                marker.scale.set(scales[cat] || 0.3);
                 container.addChild(marker);
             });
         }
-        return { categoryContainers, objectCounts };
+        return { categoryContainers, objectCounts, hasData: totalObjects > 0 };
     } catch (e) {
         console.error("Error cargando objetos:", e);
         return { categoryContainers: new Map(), objectCounts: {} };
