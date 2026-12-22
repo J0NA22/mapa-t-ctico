@@ -17,7 +17,7 @@ export class ShapeTools {
         this.preview = null;
 
         // Propiedades configurables
-        this.strokeThickness = 4;
+        this.strokeThickness = 16;
         this.strokeColor = 0xffffff;
     }
 
@@ -71,16 +71,16 @@ export class ShapeTools {
     _addDangerMarker(x, y) {
         const g = new PIXI.Graphics();
         g.beginFill(0xff3300, 0.85);
-        g.lineStyle(2.5, 0xffffff);
-        g.drawCircle(0, 0, 14);
+        g.lineStyle(8, 0xffffff);
+        g.drawCircle(0, 0, 56);
         g.endFill();
 
-        // Símbolo de exclamación "!" en el centro
-        g.lineStyle(3, 0xffffff);
-        g.moveTo(0, -6);
-        g.lineTo(0, 2);
-        g.moveTo(0, 6);
-        g.lineTo(0, 7);
+        // Símbolo de exclamación "!" en el centro (escalado)
+        g.lineStyle(8, 0xffffff);
+        g.moveTo(0, -18);
+        g.lineTo(0, 6);
+        g.moveTo(0, 18);
+        g.lineTo(0, 21);
 
         g.position.set(x, y);
         g.eventMode = 'static';

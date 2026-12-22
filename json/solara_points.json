@@ -1,0 +1,13 @@
+{
+  "map_id": 5,
+  "map_name": "Solara",
+  "layer_id": 0,
+  "counts": {
+    "tiendas": 0,
+    "corazones": 0,
+    "arsenales": 0
+  },
+  "tiendas": [],
+  "corazones": [],
+  "arsenales": []
+}

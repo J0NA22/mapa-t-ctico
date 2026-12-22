@@ -1,3 +1,36 @@
+import * as PIXI from 'pixi.js';
+
+/**
+ * Añade la funcionalidad de pantalla completa a la aplicación.
+ */
+export function setupFullscreen() {
+    const btnFullscreen = document.createElement('button');
+    btnFullscreen.textContent = '<>';
+    btnFullscreen.title = 'Pantalla Completa';
+    btnFullscreen.onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    };
+    btnFullscreen.style.position = 'absolute';
+    btnFullscreen.style.top = '8px';
+    btnFullscreen.style.right = '8px';
+    btnFullscreen.style.width = '32px';
+    btnFullscreen.style.height = '32px';
+    btnFullscreen.style.fontSize = '20px';
+    btnFullscreen.style.background = '#1e1e1e';
+    btnFullscreen.style.color = '#fff';
+    btnFullscreen.style.border = 'none';
+    btnFullscreen.style.borderRadius = '4px';
+    btnFullscreen.style.cursor = 'pointer';
+    document.getElementById('map-container').parentElement.style.position = 'relative';
+    document.getElementById('map-container').parentElement.appendChild(btnFullscreen);
+}
+
 /**
  * Crea la barra de herramientas táctica unificada.
  */
@@ -81,10 +114,91 @@ export function createToolbar({
         return btn;
     };
 
-    // Fila de Deshacer / Rehacer
+    // --- BOTONES DE CONTROL EN PARTE SUPERIOR DERECHA DEL MAPA ---
+    const mapContainer = document.getElementById('map-container');
+    const mapWrapper = mapContainer.parentElement;
+    mapWrapper.style.position = 'relative';
+    mapWrapper.style.width = '100%';
+    mapWrapper.style.height = '100%';
+
+    // Botón Zoom In (+)
+    const btnZoomIn = document.createElement('button');
+    btnZoomIn.textContent = '+';
+    btnZoomIn.title = 'Zoom In';
+    btnZoomIn.style.position = 'absolute';
+    btnZoomIn.style.top = '8px';
+    btnZoomIn.style.right = '48px';
+    btnZoomIn.style.width = '32px';
+    btnZoomIn.style.height = '32px';
+    btnZoomIn.style.fontSize = '16px';
+    btnZoomIn.style.fontWeight = 'bold';
+    btnZoomIn.style.background = '#1e1e1e';
+    btnZoomIn.style.color = '#fff';
+    btnZoomIn.style.border = 'none';
+    btnZoomIn.style.borderRadius = '4px';
+    btnZoomIn.style.cursor = 'pointer';
+    btnZoomIn.style.display = 'flex';
+    btnZoomIn.style.alignItems = 'center';
+    btnZoomIn.style.justifyContent = 'center';
+    mapWrapper.appendChild(btnZoomIn);
+
+    // Botón Zoom Out (-)
+    const btnZoomOut = document.createElement('button');
+    btnZoomOut.textContent = '-';
+    btnZoomOut.title = 'Zoom Out';
+    btnZoomOut.style.position = 'absolute';
+    btnZoomOut.style.top = '8px';
+    btnZoomOut.style.right = '16px';
+    btnZoomOut.style.width = '32px';
+    btnZoomOut.style.height = '32px';
+    btnZoomOut.style.fontSize = '16px';
+    btnZoomOut.style.fontWeight = 'bold';
+    btnZoomOut.style.background = '#1e1e1e';
+    btnZoomOut.style.color = '#fff';
+    btnZoomOut.style.border = 'none';
+    btnZoomOut.style.borderRadius = '4px';
+    btnZoomOut.style.cursor = 'pointer';
+    btnZoomOut.style.display = 'flex';
+    btnZoomOut.style.alignItems = 'center';
+    btnZoomOut.style.justifyContent = 'center';
+    mapWrapper.appendChild(btnZoomOut);
+
+    // Botón Pantalla Completa (<>)
+    const btnFullscreen = document.createElement('button');
+    btnFullscreen.textContent = '<>';
+    btnFullscreen.title = 'Pantalla Completa';
+    btnFullscreen.style.position = 'absolute';
+    btnFullscreen.style.top = '8px';
+    btnFullscreen.style.right = '-40px';
+    btnFullscreen.style.width = '32px';
+    btnFullscreen.style.height = '32px';
+    btnFullscreen.style.fontSize = '16px';
+    btnFullscreen.style.background = '#1e1e1e';
+    btnFullscreen.style.color = '#fff';
+    btnFullscreen.style.border = 'none';
+    btnFullscreen.style.borderRadius = '4px';
+    btnFullscreen.style.cursor = 'pointer';
+    btnFullscreen.style.display = 'flex';
+    btnFullscreen.style.alignItems = 'center';
+    btnFullscreen.style.justifyContent = 'center';
+    mapWrapper.appendChild(btnFullscreen);
+
+    btnFullscreen.onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    };
+
+    // --- FILA DE DESHACER / REHACER ---
     const historyRow = document.createElement('div');
     historyRow.style.display = 'flex';
     historyRow.style.gap = '6px';
+    historyRow.style.marginBottom = '8px';
+    toolbarSection.appendChild(historyRow);
 
     const btnUndo = document.createElement('button');
     btnUndo.textContent = '↶ Deshacer';
@@ -107,33 +221,34 @@ export function createToolbar({
 
     historyRow.appendChild(btnUndo);
     historyRow.appendChild(btnRedo);
-    toolbarSection.appendChild(historyRow);
 
-    // Herramientas principales
-    addToolBtn('select', 'Seleccionar / Mover');
-    addToolBtn('draw', 'Dibujo Libre (D)');
-    addToolBtn('eraser', 'Borrador');
-    addToolBtn('danger', 'Marcador Peligro');
+    // --- CONTROLES FIGURAS (debajo del botón de figuras en sidebar) ---
+    // Se crea la sección de figuras en createSidebar, aquí solo referenciamos
+
+    // Herramientas principales (orden solicitado)
     addToolBtn('airplane', 'Trayectoria Avión');
+    addToolBtn('danger', 'Marcador Peligro');
     addToolBtn('rotation', 'Ruta de Rotación');
 
-    // Desplegable de Figuras
+    // Desplegable de Figuras (en su propia sección del sidebar, debajo de Zonas)
+    const figuresSection = document.getElementById('figures-section');
     const figuresWrapper = document.createElement('div');
-    figuresWrapper.style.position = 'relative';
 
     const btnFigures = document.createElement('button');
     btnFigures.textContent = 'Figuras ▼';
+    btnFigures.style.fontWeight = 'bold';
+    btnFigures.style.background = '#1e1e1e';
+    btnFigures.style.color = '#fff';
     btnFigures.style.width = '100%';
+    btnFigures.style.textAlign = 'left';
+    btnFigures.style.padding = '10px';
+    btnFigures.className = 'sidebar-dropdown-btn';
 
     const figuresDropdown = document.createElement('div');
     figuresDropdown.style.display = 'none';
     figuresDropdown.style.flexDirection = 'column';
     figuresDropdown.style.gap = '6px';
-    figuresDropdown.style.marginTop = '6px';
-    figuresDropdown.style.padding = '8px';
-    figuresDropdown.style.background = 'rgba(18, 18, 18, 0.95)';
-    figuresDropdown.style.border = '1px solid rgba(0, 255, 0, 0.3)';
-    figuresDropdown.style.borderRadius = '6px';
+    figuresDropdown.style.marginTop = '8px';
 
     let dropdownOpen = false;
     btnFigures.onclick = () => {
@@ -200,7 +315,7 @@ export function createToolbar({
 
     figuresWrapper.appendChild(btnFigures);
     figuresWrapper.appendChild(figuresDropdown);
-    toolbarSection.appendChild(figuresWrapper);
+    figuresSection.appendChild(figuresWrapper);
 
     // Limpiar y Exportar
     const btnClear = document.createElement('button');

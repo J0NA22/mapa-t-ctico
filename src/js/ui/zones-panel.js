@@ -18,6 +18,10 @@ export function createZonesPanel(zonesTool, onSelectZoneTool) {
         headerBtn.style.fontWeight = 'bold';
         headerBtn.style.background = '#1e1e1e';
         headerBtn.style.width = '100%';
+        headerBtn.style.textAlign = 'left';
+        headerBtn.style.padding = '10px';
+        headerBtn.style.color = '#fff';
+        headerBtn.className = 'sidebar-dropdown-btn';
         headerBtn.onclick = () => {
             panelOpen = !panelOpen;
             render();

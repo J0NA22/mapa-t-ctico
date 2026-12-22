@@ -78,10 +78,6 @@ body, html {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 8px;
-    background: rgba(20, 20, 20, 0.55);
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .zone-item {
@@ -133,6 +129,11 @@ body, html {
     cursor: pointer;
     text-align: left;
     transition: background 0.2s;
+}
+
+.sidebar-dropdown-btn {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 #sidebar button:hover {

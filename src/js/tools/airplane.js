@@ -49,7 +49,7 @@ export class AirplaneTool {
         });
     }
 
-    _drawDashedLine(g, p1, p2, color, thick, dashLen = 22, gapLen = 14) {
+    _drawDashedLine(g, p1, p2, color, thick, dashLen = 60, gapLen = 40) {
         const dx = p2.x - p1.x;
         const dy = p2.y - p1.y;
         const total = Math.hypot(dx, dy);
@@ -94,9 +94,9 @@ export class AirplaneTool {
             this.preview.destroy();
         }
         const g = new PIXI.Graphics();
-        this._drawDashedLine(g, p1, p2, 0x38bdf8, 5);
+        this._drawDashedLine(g, p1, p2, 0xffffff, 26);
         const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        this._drawPlaneShape(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2, angle, 0x38bdf8);
+        this._drawPlaneShape(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2, angle, 0xffffff);
         this.preview = g;
         this.layer.addChild(g);
     }
@@ -119,26 +119,26 @@ export class AirplaneTool {
         container._tacticalType = 'airplane';
 
         const g = new PIXI.Graphics();
-        this._drawDashedLine(g, p1, p2, 0x38bdf8, 6);
+        this._drawDashedLine(g, p1, p2, 0xffffff, 26);
 
         // Punta de flecha al final
         const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        const headLen = 22;
-        g.lineStyle(6, 0x38bdf8, 1);
+        const headLen = 44;
+        g.lineStyle(26, 0xffffff, 1);
         g.moveTo(p2.x, p2.y);
         g.lineTo(p2.x - headLen * Math.cos(angle - Math.PI / 6), p2.y - headLen * Math.sin(angle - Math.PI / 6));
         g.moveTo(p2.x, p2.y);
         g.lineTo(p2.x - headLen * Math.cos(angle + Math.PI / 6), p2.y - headLen * Math.sin(angle + Math.PI / 6));
 
         // Avión en el punto medio
-        this._drawPlaneShape(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2, angle, 0x38bdf8);
+        this._drawPlaneShape(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2, angle, 0xffffff);
         container.addChild(g);
 
         const label = new PIXI.Text('AVIÓN', {
             fontFamily: 'Segoe UI, sans-serif',
-            fontSize: 14,
+            fontSize: 28,
             fontWeight: 'bold',
-            fill: 0x38bdf8,
+            fill: 0xffffff,
             stroke: 0x000000,
             strokeThickness: 4
         });

@@ -15,7 +15,7 @@ export class RotationTool {
         this.waypoints = [];
         this.preview = null;
         this.strokeColor = 0x22c55e;
-        this.strokeThickness = 5;
+        this.strokeThickness = 16;
     }
 
     setActive(val) {
@@ -50,8 +50,13 @@ export class RotationTool {
             }
             if (e.button !== 0) return;
 
+            // Limitar a máximo 5 clics (4 segmentos) por ruta
+            if (this.waypoints.length >= 5) {
+                this.finishRoute();
+                return;
+            }
+
             const pos = e.data.getLocalPosition(world);
-            // Si hace clic muy cerca del último punto (doble clic), finalizar
             if (this.waypoints.length >= 2) {
                 const last = this.waypoints[this.waypoints.length - 1];
                 if (Math.hypot(pos.x - last.x, pos.y - last.y) < 10) {
@@ -60,6 +65,13 @@ export class RotationTool {
                 }
             }
             this.waypoints.push({ x: pos.x, y: pos.y });
+
+            // Si llega a 5 puntos, finalizar automáticamente tras agregar
+            if (this.waypoints.length >= 5) {
+                this.finishRoute();
+                return;
+            }
+
             this._drawPreview(pos);
         });
 

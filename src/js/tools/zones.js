@@ -156,10 +156,8 @@ export class ZonesTool {
         container._tacticalType = 'zone';
 
         const circle = new PIXI.Graphics();
-        circle.beginFill(preset.color, 0.10);
-        circle.lineStyle(3.5, preset.color, 0.95);
+        circle.lineStyle(16, preset.color, 0.95);
         circle.drawCircle(0, 0, radiusPx);
-        circle.endFill();
         // Punto central
         circle.beginFill(preset.color, 0.9);
         circle.drawCircle(0, 0, 5);

@@ -25,7 +25,62 @@ document.getElementById('map-container').addEventListener('contextmenu', (e) => 
 
 window.isTacticalToolActive = false;
 
-engine.loadMap('map_assets/PC_minimap_bermuda.png').then(async (sprite) => {
+// Configuración de mapas: imagen + JSON de puntos por mapa
+const MAPS = {
+    'Bermuda': { image: 'map_assets/PC_minimap_bermuda.png', json: 'json/bermuda_points.json' },
+    'Purgatorio': { image: 'map_assets/PC_minimap_Purgatorio.png', json: 'json/purgatorio_points.json' },
+    'Kalahari': { image: 'map_assets/PC_minimap_Kalahari.png', json: 'json/kalahari_points.json' },
+    'Nexterra': { image: 'map_assets/PC_minimap_Nexterra.png', json: 'json/nexterra_points.json' },
+    'Solara': { image: 'map_assets/PC_minimap_Solara.png', json: 'json/solara_points.json' }
+};
+let currentMapName = 'Bermuda';
+
+// Estado compartido entre mapas
+let currentSprite = null;
+let objectContainers = []; // Contenedores de categorías actuales (para limpiar al cambiar)
+
+// Cargar objetos de un mapa y reconstruir el sidebar de capas
+async function loadMapObjects(sprite, mapName) {
+    // Eliminar contenedores de objetos del mapa anterior
+    objectContainers.forEach(c => {
+        if (c.parent) engine.world.removeChild(c);
+        c.destroy({ children: true });
+    });
+    objectContainers = [];
+
+    layerManager.layers.clear();
+
+    const { categoryContainers, objectCounts } = await loadObjects(
+        engine.app, engine.world, sprite.width, sprite.height, MAPS[mapName].json
+    );
+
+    categoryContainers.forEach((container, name) => {
+        layerManager.addLayer(name, container);
+        objectContainers.push(container);
+    });
+
+    const allLayersForSidebar = new Map(categoryContainers);
+    createSidebar(layerManager, allLayersForSidebar, objectCounts, switchMap, currentMapName);
+}
+
+// Cambiar de mapa: nueva imagen, nuevas capas, vista restablecida
+async function switchMap(mapName) {
+    const sprite = await engine.loadMap(MAPS[mapName].image);
+    currentMapName = mapName;
+    currentSprite = sprite;
+
+    // Actualizar dimensiones del mapa en las herramientas que las usan
+    zonesTool.mapWidth = sprite.width;
+    zonesTool.mapHeight = sprite.height;
+
+    await loadMapObjects(sprite, mapName);
+
+    // Guardar el nuevo estado
+    projectStorage.saveProject(engine, layerManager);
+}
+
+engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
+    currentSprite = sprite;
     const drawingTool = new DrawingTool(engine.world, historyManager);
     const shapeTools = new ShapeTools(engine.world, historyManager);
     const zonesTool = new ZonesTool(engine.world, sprite.width, sprite.height, historyManager);
@@ -45,7 +100,7 @@ engine.loadMap('map_assets/PC_minimap_bermuda.png').then(async (sprite) => {
         tacticalTools,
         shapeTools,
         airplaneTool,
-        rotationTool,
+    rotationTool,
         selectionTool,
         zonesTool,
         historyManager
@@ -54,65 +109,34 @@ engine.loadMap('map_assets/PC_minimap_bermuda.png').then(async (sprite) => {
     createZonesPanel(zonesTool, deactivateForZone);
     setupFullscreen();
 
-    // Controles de zoom en la barra derecha
+    // Cargar objetos del mapa inicial y registrar capas
+    const { categoryContainers, objectCounts } = await loadObjects(
+        engine.app, engine.world, sprite.width, sprite.height, MAPS['Bermuda'].json
+    );
+    categoryContainers.forEach((container, name) => {
+        layerManager.addLayer(name, container);
+        objectContainers.push(container);
+    });
+
+    createSidebar(layerManager, new Map(categoryContainers), objectCounts, switchMap, currentMapName);
+
+    // Botón Restablecer Vista (al final del toolbar-section)
     const toolbarSection = document.getElementById('toolbar-section');
-
-    const btnZoomIn = document.createElement('button');
-    btnZoomIn.textContent = '+';
-    btnZoomIn.title = 'Zoom In';
-    btnZoomIn.className = 'zoom-btn';
-    btnZoomIn.onclick = () => {
-        const currentScale = engine.world.scale.x;
-        engine.world.scale.set(Math.min(currentScale * 1.25, 5));
-    };
-
-    const btnZoomOut = document.createElement('button');
-    btnZoomOut.textContent = '-';
-    btnZoomOut.title = 'Zoom Out';
-    btnZoomOut.className = 'zoom-btn';
-    btnZoomOut.onclick = () => {
-        const currentScale = engine.world.scale.x;
-        engine.world.scale.set(Math.max(currentScale / 1.25, 0.2));
-    };
-
     const btnResetView = document.createElement('button');
     btnResetView.textContent = 'Restablecer vista';
     btnResetView.title = 'Restablecer vista';
-    btnResetView.className = 'zoom-btn';
+    btnResetView.style.width = '100%';
     btnResetView.onclick = () => {
+        const s = currentSprite || sprite;
         const scale = Math.min(
-            engine.app.screen.width / sprite.width,
-            engine.app.screen.height / sprite.height
+            engine.app.screen.width / s.width,
+            engine.app.screen.height / s.height
         );
         engine.world.scale.set(scale);
-        engine.world.x = (engine.app.screen.width - sprite.width * scale) / 2;
-        engine.world.y = (engine.app.screen.height - sprite.height * scale) / 2;
+        engine.world.x = (engine.app.screen.width - s.width * scale) / 2;
+        engine.world.y = (engine.app.screen.height - s.height * scale) / 2;
     };
-
-    toolbarSection.appendChild(btnZoomIn);
-    toolbarSection.appendChild(btnZoomOut);
     toolbarSection.appendChild(btnResetView);
-
-    // Cargar objetos JSON y registrar capas de objetos + capas tácticas
-    const { categoryContainers, objectCounts } = await loadObjects(engine.app, engine.world, sprite.width, sprite.height);
-
-    categoryContainers.forEach((container, name) => layerManager.addLayer(name, container));
-    layerManager.addLayer('dibujos', drawingTool.layer);
-    layerManager.addLayer('figuras', shapeTools.layer);
-    layerManager.addLayer('peligro', shapeTools.dangerLayer);
-    layerManager.addLayer('avión', airplaneTool.layer);
-    layerManager.addLayer('zonas', zonesTool.layer);
-    layerManager.addLayer('rotación', rotationTool.layer);
-
-    const allLayersForSidebar = new Map(categoryContainers);
-    allLayersForSidebar.set('dibujos', drawingTool.layer);
-    allLayersForSidebar.set('figuras', shapeTools.layer);
-    allLayersForSidebar.set('peligro', shapeTools.dangerLayer);
-    allLayersForSidebar.set('avión', airplaneTool.layer);
-    allLayersForSidebar.set('zonas', zonesTool.layer);
-    allLayersForSidebar.set('rotación', rotationTool.layer);
-
-    createSidebar(layerManager, allLayersForSidebar, objectCounts);
 
     layerManager.setOnToggleCallback(() => {
         projectStorage.saveProject(engine, layerManager);
@@ -141,3 +165,6 @@ engine.loadMap('map_assets/PC_minimap_bermuda.png').then(async (sprite) => {
         projectStorage.saveProject(engine, layerManager);
     });
 });
+
+// Atajo global para el cambio de mapa (usado por el sidebar)
+window.switchMap = switchMap;

@@ -15,7 +15,7 @@ export class DrawingTool {
         this.currentStroke = null;
         this.points = [];
         this.strokeColor = 0xff3333;
-        this.strokeThickness = 5;
+        this.strokeThickness = 16;
     }
 
     setColor(colorHex) {

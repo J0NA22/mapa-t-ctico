@@ -13,6 +13,10 @@ export class MapEngine {
         this.world = new PIXI.Container();
         this.world.eventMode = 'static';
         this.app.stage.addChild(this.world);
+
+        this.currentMapSprite = null;
+        this.currentMapBorder = null;
+
         this.enableInteraction();
     }
 
@@ -57,46 +61,64 @@ export class MapEngine {
             e.preventDefault();
             const delta = e.deltaY > 0 ? 0.9 : 1.1;
 
-            // Mouse position relative to the container (canvas fills the container)
+            // Convertir posición del mouse a mundo local
             const rect = this.container.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
 
-            // Convert to world local coordinates
             const worldPos = this.world.toLocal(new PIXI.Point(mouseX, mouseY));
             const newScale = this.world.scale.x * delta;
 
-            // Limitar zoom
-            if (newScale > 0.2 && newScale < 5) {
+            const lowerLimit = this.minScale !== undefined ? this.minScale : 0.2;
+
+            // Limitar zoom: el mínimo es exactamente la vista inicial (restablecer vista), máximo 10
+            if (newScale >= lowerLimit && newScale < 10) {
                 this.world.scale.set(newScale);
 
-                // Adjust pan so cursor stays over the same world point (zoom sigue al mouse)
+                // Ajustar posición para que el cursor siga al mismo punto
                 const newScreenPos = this.world.toGlobal(worldPos);
                 this.world.x += mouseX - newScreenPos.x;
                 this.world.y += mouseY - newScreenPos.y;
+            } else if (newScale < lowerLimit) {
+                // Forzar el límite mínimo exacto al hacer zoom out máximo
+                this.world.scale.set(lowerLimit);
             }
         }, { passive: false });
     }
 
     async loadMap(mapUrl) {
+        // Limpiar mapa anterior si existe
+        if (this.currentMapSprite) {
+            this.world.removeChild(this.currentMapSprite);
+            this.currentMapSprite.destroy();
+        }
+        if (this.currentMapBorder) {
+            this.world.removeChild(this.currentMapBorder);
+            this.currentMapBorder.destroy();
+        }
+
         const texture = await PIXI.Assets.load(mapUrl);
         const sprite = new PIXI.Sprite(texture);
-        this.world.addChild(sprite);
+        // Añadir al inicio del contenedor (al fondo)
+        this.world.addChildAt(sprite, 0);
+        this.currentMapSprite = sprite;
 
         // Borde verde alrededor de la imagen del mapa
         const border = new PIXI.Graphics();
         border.lineStyle(6, 0x00ff00, 1);
         border.drawRect(0, 0, sprite.width, sprite.height);
-        this.world.addChild(border);
+        this.world.addChildAt(border, 1); // Encima del sprite pero debajo de todo lo demás
+        this.currentMapBorder = border;
 
         // Centrar y delimitar la vista al inicio
-        const scale = Math.min(
+        const minScale = Math.min(
             this.app.screen.width / sprite.width,
             this.app.screen.height / sprite.height
         );
-        this.world.scale.set(scale);
-        this.world.x = (this.app.screen.width - sprite.width * scale) / 2;
-        this.world.y = (this.app.screen.height - sprite.height * scale) / 2;
+        this.minScale = minScale; // Guardar límite mínimo para el zoom con rueda
+        this.world.scale.set(minScale);
+        this.world.x = (this.app.screen.width - sprite.width * minScale) / 2;
+        this.world.y = (this.app.screen.height - sprite.height * minScale) / 2;
 
         return sprite;
     }
