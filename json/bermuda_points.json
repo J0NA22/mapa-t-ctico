@@ -1,0 +1,275 @@
+{
+  "map_id": 1,
+  "map_name": "Bermuda (PVP_Paradise)",
+  "layer_id": 0,
+  "counts": {
+    "tiendas": 18,
+    "corazones": 13,
+    "arsenales": 6
+  },
+  "tiendas": [
+    {
+      "name": "ShopSpawnPoint (10)",
+      "source_scene": "level5",
+      "x": 516.843,
+      "y": 24.672,
+      "z": -543.318
+    },
+    {
+      "name": "ShopSpawnPoint (11)",
+      "source_scene": "level5",
+      "x": 615.934,
+      "y": 25.36,
+      "z": -314.312
+    },
+    {
+      "name": "ShopSpawnPoint (12)",
+      "source_scene": "level5",
+      "x": 886.54,
+      "y": 54.693,
+      "z": 505.853
+    },
+    {
+      "name": "ShopSpawnPoint (13)",
+      "source_scene": "level5",
+      "x": 1296.602,
+      "y": -0.038,
+      "z": 81.268
+    },
+    {
+      "name": "ShopSpawnPoint (14)",
+      "source_scene": "level5",
+      "x": 1180.671,
+      "y": 5.423,
+      "z": -393.926
+    },
+    {
+      "name": "ShopSpawnPoint (15)",
+      "source_scene": "level5",
+      "x": 987.989,
+      "y": 46.976,
+      "z": 98.032
+    },
+    {
+      "name": "ShopSpawnPoint (16)",
+      "source_scene": "level5",
+      "x": 216.164,
+      "y": 9.94,
+      "z": -99.112
+    },
+    {
+      "name": "ShopSpawnPoint (17)",
+      "source_scene": "level5",
+      "x": 434.363,
+      "y": 15.797,
+      "z": -213.411
+    },
+    {
+      "name": "ShopSpawnPoint (18)",
+      "source_scene": "level5",
+      "x": -22.76,
+      "y": -0.36,
+      "z": 66.09
+    },
+    {
+      "name": "ShopSpawnPoint (2)",
+      "source_scene": "level5",
+      "x": -153.476,
+      "y": 32.149,
+      "z": 398.745
+    },
+    {
+      "name": "ShopSpawnPoint (3)",
+      "source_scene": "level5",
+      "x": 21.473,
+      "y": 10.144,
+      "z": 531.223
+    },
+    {
+      "name": "ShopSpawnPoint (4)",
+      "source_scene": "level5",
+      "x": 66.125,
+      "y": 9.797,
+      "z": 658.702
+    },
+    {
+      "name": "ShopSpawnPoint (5)",
+      "source_scene": "level5",
+      "x": 176.106,
+      "y": 1.988,
+      "z": 369.714
+    },
+    {
+      "name": "ShopSpawnPoint (6)",
+      "source_scene": "level5",
+      "x": 322.41,
+      "y": 9.308,
+      "z": 765.185
+    },
+    {
+      "name": "ShopSpawnPoint (7)",
+      "source_scene": "level5",
+      "x": 411.445,
+      "y": 11.332,
+      "z": 506.176
+    },
+    {
+      "name": "ShopSpawnPoint (8)",
+      "source_scene": "level196",
+      "x": -146.484,
+      "y": -13.588,
+      "z": -288.558
+    },
+    {
+      "name": "ShopSpawnPoint (8)",
+      "source_scene": "level5",
+      "x": 658.688,
+      "y": 68.096,
+      "z": 74.553
+    },
+    {
+      "name": "ShopSpawnPoint (9)",
+      "source_scene": "level191",
+      "x": 434.977,
+      "y": 18.996,
+      "z": 207.963
+    }
+  ],
+  "corazones": [
+    {
+      "name": "LevelObjectRevivePoint",
+      "source_scene": "level194",
+      "x": 26.64,
+      "y": -0.3,
+      "z": 74.21
+    },
+    {
+      "name": "RevivePoint1001",
+      "source_scene": "level194",
+      "x": 293.2,
+      "y": 9.33,
+      "z": 660.6
+    },
+    {
+      "name": "RevivePoint1001",
+      "source_scene": "level194",
+      "x": 1243.8,
+      "y": -0.02,
+      "z": 29.8
+    },
+    {
+      "name": "RevivePoint1002",
+      "source_scene": "level194",
+      "x": 136.6,
+      "y": 0.3,
+      "z": -83.4
+    },
+    {
+      "name": "RevivePoint1003",
+      "source_scene": "level194",
+      "x": 943.42,
+      "y": 41.96,
+      "z": 533.93
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 608.2,
+      "y": 14.1,
+      "z": 493.0
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 1097.7,
+      "y": 6.0,
+      "z": -402.8
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 535.12,
+      "y": 24.96,
+      "z": -204.26
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 595.03,
+      "y": 24.58,
+      "z": -484.29
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 31.5,
+      "y": 8.08,
+      "z": 453.6
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": -116.63,
+      "y": -13.54,
+      "z": -225.15
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 744.04,
+      "y": 68.01,
+      "z": 117.34
+    },
+    {
+      "name": "RevivePos",
+      "source_scene": "level194",
+      "x": 320.1,
+      "y": 33.68,
+      "z": 228.0
+    }
+  ],
+  "arsenales": [
+    {
+      "name": "TreasureRoom101",
+      "source_scene": "level11",
+      "x": 264.544,
+      "y": 28.216,
+      "z": 499.046
+    },
+    {
+      "name": "TreasureRoom102",
+      "source_scene": "level11",
+      "x": 704.33,
+      "y": 56.16,
+      "z": 217.83
+    },
+    {
+      "name": "TreasureRoom103",
+      "source_scene": "level11",
+      "x": 1089.11,
+      "y": 18.8,
+      "z": 20.259
+    },
+    {
+      "name": "TreasureRoom104",
+      "source_scene": "level11",
+      "x": 531.191,
+      "y": 24.629,
+      "z": -322.467
+    },
+    {
+      "name": "TreasureRoom105",
+      "source_scene": "level11",
+      "x": 432.788,
+      "y": 27.983,
+      "z": -61.193
+    },
+    {
+      "name": "TreasureRoom106",
+      "source_scene": "level11",
+      "x": 32.749,
+      "y": 0.523,
+      "z": -103.73
+    }
+  ]
+}
