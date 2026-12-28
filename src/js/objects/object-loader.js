@@ -23,7 +23,9 @@ export async function loadObjects(app, worldContainer, mapWidth, mapHeight, json
             'arsenales': 'icons/arsenal-on.png',
             'vehiculos': 'icons/auto.webp',
             'lanzaderas': 'icons/lanzadera.png',
-            'armeros': 'icons/estante.png'
+            'armeros': 'icons/estante.png',
+            'monedas': 'icons/coin.png',
+            'botin': 'icons/loot.png',
         };
 
         const scales = {
@@ -32,14 +34,16 @@ export async function loadObjects(app, worldContainer, mapWidth, mapHeight, json
             'arsenales': 0.3,
             'vehiculos': 0.3,
             'lanzaderas': 0.3,
-            'armeros': 0.1
+            'armeros': 0.1,
+            'monedas': 0.075,
+            'botin': 0.050,
         };
 
         // Detectar dinámicamente las categorías presentes en el JSON
         const metaKeys = ['map_id', 'map_name', 'layer_id', 'counts'];
         const jsonCategories = Object.keys(data).filter(key => !metaKeys.includes(key));
 
-        const defaultActive = ['tiendas', 'corazones', 'arsenales', 'lanzaderas'];
+        const defaultActive = ['tiendas', 'corazones', 'arsenales'];
 
         let totalObjects = 0;
 

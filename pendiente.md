@@ -1,1 +1,0 @@
-Hay lag al ir agregando las zonas corrije eso y bajale mas a la opasidad del color de cada zona, el zoom falló al tener varias cosas en el mapa corrije eso y agrega que pueda hacer zoom con la rueda del mouse

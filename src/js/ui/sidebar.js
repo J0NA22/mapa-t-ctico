@@ -74,7 +74,7 @@ export function createSidebar(layerManager, categoryMap, objectCounts, onMapChan
     const layersContainer = document.createElement('div');
     layersContainer.style.display = 'none';
     layersContainer.style.flexDirection = 'column';
-    layersContainer.style.gap = '8px';
+    layersContainer.style.gap = '8px'; // Ajusta este valor (ej. 4px para menos espacio, 12px para más)
     layersContainer.style.marginTop = '8px';
 
     let layersVisible = false;
@@ -90,7 +90,7 @@ export function createSidebar(layerManager, categoryMap, objectCounts, onMapChan
         const label = catName.charAt(0).toUpperCase() + catName.slice(1);
         const btn = document.createElement('button');
         btn.innerHTML = hasCount
-            ? `<span style="display:inline-block; width: 28px; font-weight: bold;">[${objectCounts[catName]}]</span> ${label}`
+            ? `<span style="display:inline-block; width: 45px; font-weight: bold; color: #00ff1e;">${objectCounts[catName]}</span> ${label}`
             : label;
         btn.style.width = '100%';
 
