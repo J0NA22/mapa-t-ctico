@@ -25,84 +25,39 @@ document.getElementById('map-container').addEventListener('contextmenu', (e) => 
 
 window.isTacticalToolActive = false;
 
-// Configuración de mapas: imagen + JSON de puntos por mapa
-const MAPS = {
-    'Bermuda': { image: 'map_assets/PC_minimap_bermuda.png', json: 'json/bermuda_points.json' },
-    'Purgatorio': { image: 'map_assets/PC_minimap_Purgatorio.png', json: 'json/purgatorio_points.json' },
-    'Kalahari': { image: 'map_assets/PC_minimap_Kalahari.png', json: 'json/kalahari_points.json' },
-    'Nexterra': { image: 'map_assets/PC_minimap_Nexterra.png', json: 'json/nexterra_points.json' },
-    'Solara': { image: 'map_assets/PC_minimap_Solara.png', json: 'json/solara_points.json' }
-};
-let currentMapName = 'Bermuda';
-
-// Estado compartido entre mapas
-let currentSprite = null;
-let objectContainers = []; // Contenedores de categorías actuales (para limpiar al cambiar)
-
-// Cargar objetos de un mapa y reconstruir el sidebar de capas
-async function loadMapObjects(sprite, mapName) {
-    // Capturar contenedores actuales para destruirlos después
-    const previousContainers = Array.from(layerManager.layers.values());
-
-    layerManager.layers.clear();
-
-    const { categoryContainers, objectCounts, hasData } = await loadObjects(
-        engine.app, engine.world, sprite.width, sprite.height, MAPS[mapName].json
-    );
-
-    if (!hasData) {
-        // JSON sin datos: limpiar todas las capas del mundo
-        previousContainers.forEach((container) => {
-            if (container.parent) {
-                engine.world.removeChild(container);
-                container.destroy();
-            }
-        });
-        layerManager.layers.clear();
-        // Limpiar categoryContainers y objectContainers para que el sidebar no muestre botones fantasma
-        categoryContainers.clear();
-        objectContainers = [];
-        console.log('No hay capas para cargar: JSON vacío');
-    } else {
-        // Destruir contenedores del mapa anterior antes de añadir los nuevos
-        previousContainers.forEach((container) => {
-            if (container.parent) {
-                engine.world.removeChild(container);
-                container.destroy();
-            }
-        });
-        categoryContainers.forEach((container, name) => {
-            layerManager.addLayer(name, container);
-            objectContainers.push(container);
-        });
-    }
-
-    const allLayersForSidebar = new Map(categoryContainers);
-    createSidebar(layerManager, allLayersForSidebar, objectCounts, switchMap, currentMapName);
+// --- Controles de la barra superior (tema claro/oscuro y selector de mapa) ---
+const modeToggle = document.getElementById('modeToggle');
+if (modeToggle) {
+    modeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        modeToggle.textContent = document.body.classList.contains('light') ? '☾' : '☼';
+    });
 }
 
-// Cambiar de mapa: nueva imagen, nuevas capas, vista restablecida
-async function switchMap(mapName) {
-    const sprite = await engine.loadMap(MAPS[mapName].image);
-    currentMapName = mapName;
-    currentSprite = sprite;
+const mapSelect = document.getElementById('mapSelect');
+const mapMenu = document.getElementById('mapMenu');
+const mapNameEl = document.getElementById('mapName');
+const mapHudEl = document.getElementById('mapHud');
 
-    // Actualizar dimensiones del mapa en las herramientas que las usan
-    zonesTool.mapWidth = sprite.width;
-    zonesTool.mapHeight = sprite.height;
+if (mapSelect && mapMenu) {
+    mapSelect.addEventListener('click', () => {
+        mapMenu.classList.toggle('open');
+        mapSelect.setAttribute('aria-expanded', mapMenu.classList.contains('open'));
+    });
 
-    await loadMapObjects(sprite, mapName);
-
-    // Guardar el nuevo estado
-    projectStorage.saveProject(engine, layerManager);
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.map-select-wrap')) {
+            mapMenu.classList.remove('open');
+            mapSelect.setAttribute('aria-expanded', 'false');
+        }
+    });
 }
 
-engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
-    currentSprite = sprite;
+engine.loadMap('map_assets/PC_minimap_bermuda.png').then(async (sprite) => {
     const drawingTool = new DrawingTool(engine.world, historyManager);
     const shapeTools = new ShapeTools(engine.world, historyManager);
     const zonesTool = new ZonesTool(engine.world, sprite.width, sprite.height, historyManager);
-    const airplaneTool = new AirplaneTool(engine.world, sprite);
+    const airplaneTool = new AirplaneTool(engine.world, historyManager);
     const rotationTool = new RotationTool(engine.world, historyManager);
     const selectionTool = new SelectionTool(engine.world, historyManager, zonesTool);
     const tacticalTools = new TacticalTools(drawingTool, engine.world, engine.app, sprite);
@@ -127,34 +82,115 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
     createZonesPanel(zonesTool, deactivateForZone);
     setupFullscreen();
 
-    // Cargar objetos del mapa inicial y registrar capas
-    const { categoryContainers, objectCounts } = await loadObjects(
-        engine.app, engine.world, sprite.width, sprite.height, MAPS['Bermuda'].json
-    );
-    categoryContainers.forEach((container, name) => {
-        layerManager.addLayer(name, container);
-        objectContainers.push(container);
-    });
+    // --- Controles de zoom flotantes (.zoom-box) ---
+    const btnZoomIn = document.getElementById('zoomIn');
+    const btnZoomOut = document.getElementById('zoomOut');
+    const btnZoomReset = document.getElementById('zoomReset');
 
-    createSidebar(layerManager, new Map(categoryContainers), objectCounts, switchMap, currentMapName);
-
-    // Botón Restablecer Vista (al final del toolbar-section)
-    const toolbarSection = document.getElementById('toolbar-section');
-    const btnResetView = document.createElement('button');
-    btnResetView.textContent = 'Restablecer vista';
-    btnResetView.title = 'Restablecer vista';
-    btnResetView.style.width = '100%';
-    btnResetView.onclick = () => {
-        const s = currentSprite || sprite;
+    const centerMap = () => {
         const scale = Math.min(
-            engine.app.screen.width / s.width,
-            engine.app.screen.height / s.height
+            engine.app.screen.width / sprite.width,
+            engine.app.screen.height / sprite.height
         );
         engine.world.scale.set(scale);
-        engine.world.x = (engine.app.screen.width - s.width * scale) / 2;
-        engine.world.y = (engine.app.screen.height - s.height * scale) / 2;
+        engine.world.x = (engine.app.screen.width - sprite.width * scale) / 2;
+        engine.world.y = (engine.app.screen.height - sprite.height * scale) / 2;
     };
-    toolbarSection.appendChild(btnResetView);
+
+    btnZoomIn?.addEventListener('click', () => {
+        engine.world.scale.set(Math.min(engine.world.scale.x * 1.25, 5));
+    });
+    btnZoomOut?.addEventListener('click', () => {
+        engine.world.scale.set(Math.max(engine.world.scale.x / 1.25, 0.2));
+    });
+    btnZoomReset?.addEventListener('click', centerMap);
+
+    // Mapeo de cada mapa a su archivo JSON de objetos
+    const MAP_JSON = {
+        'PC_minimap_bermuda.png': 'json/bermuda_points.json',
+        'PC_minimap_Purgatorio.png': 'json/purgatorio_points.json',
+        'PC_minimap_Kalahari.png': 'json/kalahari_points.json',
+        'PC_minimap_Nexterra.png': 'json/nexterra_points.json',
+        'PC_minimap_Solara.png': 'json/solara_points.json'
+    };
+
+    let currentCategoryContainers = new Map();
+
+    const loadMapObjects = async (jsonUrl) => {
+        // Eliminar objetos y capas del mapa anterior
+        currentCategoryContainers.forEach((container, name) => {
+            if (container.parent) container.parent.removeChild(container);
+            container.destroy({ children: true });
+            layerManager.layers.delete(name);
+        });
+        currentCategoryContainers = new Map();
+
+        const { categoryContainers, objectCounts } = await loadObjects(
+            engine.app,
+            engine.world,
+            sprite.width,
+            sprite.height,
+            jsonUrl
+        );
+
+        categoryContainers.forEach((container, name) => layerManager.addLayer(name, container));
+        currentCategoryContainers = categoryContainers;
+        createSidebar(layerManager, currentCategoryContainers, objectCounts, 'layers-section');
+    };
+
+    // Selector de mapas (cambia la textura base, borra objetos anteriores y carga los del nuevo mapa)
+    document.querySelectorAll('.map-option').forEach(opt => {
+        opt.addEventListener('click', async () => {
+            document.querySelectorAll('.map-option').forEach(x => x.classList.remove('selected'));
+            opt.classList.add('selected');
+            const label = opt.textContent.trim();
+            const file = opt.dataset.map;
+            if (mapNameEl) mapNameEl.textContent = label;
+            if (mapHudEl) mapHudEl.textContent = `${label.toUpperCase()} · VISTA TÁCTICA`;
+            mapMenu?.classList.remove('open');
+            mapSelect?.setAttribute('aria-expanded', 'false');
+
+            if (file) {
+                const { Assets } = await import('pixi.js');
+                const newTex = await Assets.load(`map_assets/${file}`);
+                sprite.texture = newTex;
+                zonesTool.mapWidth = sprite.width;
+                zonesTool.mapHeight = sprite.height;
+                centerMap();
+
+                const jsonUrl = MAP_JSON[file];
+                if (jsonUrl) {
+                    await loadMapObjects(jsonUrl);
+                }
+            }
+        });
+    });
+
+    // Acordeones exclusivos: al abrir un apartado, se cierran automáticamente los demás
+    const accordions = document.querySelectorAll('.right-panel details.accordion');
+    accordions.forEach(acc => {
+        acc.addEventListener('toggle', () => {
+            if (acc.open) {
+                accordions.forEach(other => {
+                    if (other !== acc) other.open = false;
+                });
+            }
+        });
+    });
+
+    // Cargar objetos JSON iniciales (Bermuda) y registrar capas tácticas en "Agregados"
+    await loadMapObjects('json/bermuda_points.json');
+
+    const addedLayers = new Map([
+        ['dibujos', drawingTool.layer],
+        ['figuras', shapeTools.layer],
+        ['peligro', shapeTools.dangerLayer],
+        ['avión', airplaneTool.layer],
+        ['zonas', zonesTool.layer],
+        ['rotación', rotationTool.layer]
+    ]);
+    addedLayers.forEach((container, name) => layerManager.addLayer(name, container));
+    createSidebar(layerManager, addedLayers, {}, 'added-layers-section');
 
     layerManager.setOnToggleCallback(() => {
         projectStorage.saveProject(engine, layerManager);
@@ -174,6 +210,7 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
     });
     engine.app.stage.on('pointermove', (e) => {
         if (!isDrawing) return;
+        if (e.target && e.target !== engine.world && !engine.world.contains(e.target)) return;
         const pos = e.data.getLocalPosition(engine.world);
         drawingTool.draw(pos.x, pos.y);
     });
@@ -182,6 +219,3 @@ engine.loadMap(MAPS['Bermuda'].image).then(async (sprite) => {
         projectStorage.saveProject(engine, layerManager);
     });
 });
-
-// Atajo global para el cambio de mapa (usado por el sidebar)
-window.switchMap = switchMap;

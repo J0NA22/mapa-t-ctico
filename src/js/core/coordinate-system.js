@@ -1,6 +1,24 @@
 export class CoordinateSystem {
-    // Referencias cardinales reales de Bermuda (en metros del mundo del juego)
+    // Referencias cardinales reales por mapa (en metros del mundo del juego)
     static BERMUDA_BOUNDS = { minX: -380, maxX: 1420, minZ: -790, maxZ: 1010 };
+
+    static MAP_BOUNDS = {
+        bermuda: { minX: -380, maxX: 1420, minZ: -790, maxZ: 1010 },
+        solara: { minX: -695, maxX: 760, minZ: -708, maxZ: 747 },
+        kalahari: { minX: -700, maxX: 700, minZ: -700, maxZ: 700 },
+        nexterra: { minX: -600, maxX: 600, minZ: -600, maxZ: 600 },
+        // Purgatorio (calibrado con imagen real y purgatorio_points.json)
+        purgatorio: { minX: -1030, maxX: 825, minZ: -1060, maxZ: 730 }
+    };
+
+    static getBoundsForMap(mapKey = 'bermuda') {
+        const key = String(mapKey).toLowerCase();
+        if (key.includes('solara')) return CoordinateSystem.MAP_BOUNDS.solara;
+        if (key.includes('kalahari')) return CoordinateSystem.MAP_BOUNDS.kalahari;
+        if (key.includes('nexterra')) return CoordinateSystem.MAP_BOUNDS.nexterra;
+        if (key.includes('purgatorio')) return CoordinateSystem.MAP_BOUNDS.purgatorio;
+        return CoordinateSystem.MAP_BOUNDS.bermuda;
+    }
 
     /**
      * Convierte coordenadas del mundo del juego (x, z) a píxeles de la imagen.

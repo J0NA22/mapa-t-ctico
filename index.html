@@ -1,21 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Mapa Táctico Free Fire - Bermuda</title>
     <link rel="stylesheet" href="src/css/main.css">
 </head>
 <body>
-    <div id="app">
-        <div id="map-container"></div>
-        <div id="sidebar">
-            <div id="layers-section"></div>
-            <div id="zones-section"></div>
-            <div id="figures-section"></div>
-            <div id="toolbar-section"></div>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">⌖</div>
+            <span>TACTICAL MAP</span>
         </div>
-    </div>
-    <script type="module" src="src/main.js"></script>
+        <div class="header-actions">
+            <div class="map-select-wrap">
+                <button class="map-select" id="mapSelect" aria-expanded="false">
+                    <span id="mapName">Bermuda</span>
+                    <span class="chev">▾</span>
+                </button>
+                <div class="map-menu" id="mapMenu">
+                    <button class="map-option selected" data-map="PC_minimap_bermuda.png">Bermuda</button>
+                    <button class="map-option" data-map="PC_minimap_Purgatorio.png">Purgatorio</button>
+                    <button class="map-option" data-map="PC_minimap_Kalahari.png">Kalahari</button>
+                    <button class="map-option" data-map="PC_minimap_Nexterra.png">Nexterra</button>
+                    <button class="map-option" data-map="PC_minimap_Solara.png">Solara</button>
+                </div>
+            </div>
+            <button class="mode-toggle" id="modeToggle" title="Cambiar modo claro/oscuro" aria-label="Cambiar modo">☼</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <nav class="leftbar" aria-label="Herramientas">
+            <div class="tool-group-label">Dibujar</div>
+            <button class="rail-btn" data-tool="select" title="Seleccionar / Mover">↖</button>
+            <button class="rail-btn" data-tool="draw" title="Dibujo libre (D)">✎</button>
+            <button class="rail-btn" data-tool="line" title="Línea">╱</button>
+            <button class="rail-btn" data-tool="arrow" title="Flecha">➜</button>
+            <button class="rail-btn" data-tool="rect" title="Rectángulo">▱</button>
+            <button class="rail-btn" data-tool="circle" title="Círculo">◯</button>
+            <button class="rail-btn" data-tool="eraser" title="Borrador">⌧</button>
+            <div class="rail-sep"></div>
+            <div class="tool-group-label">Acciones</div>
+            <button class="rail-btn" data-tool="airplane" title="Trayectoria avión">✈</button>
+            <button class="rail-btn" data-tool="danger" title="Marcador peligro">⚑</button>
+            <button class="rail-btn" data-tool="rotation" title="Ruta de rotación">⤴</button>
+            <div class="rail-spacer"></div>
+            <div class="rail-sep"></div>
+            <button class="rail-btn" id="undo" title="Deshacer (Ctrl+Z)">↶</button>
+            <button class="rail-btn" id="redo" title="Rehacer (Ctrl+Y)">↷</button>
+            <button class="rail-btn" id="clear" title="Limpiar todo">⌫</button>
+            <button class="rail-btn" id="export" title="Exportar PNG">⇩</button>
+            <button class="rail-btn" id="fullscreen" title="Pantalla completa">⛶</button>
+        </nav>
+
+        <section class="map-stage" id="mapStage">
+            <div class="map-frame" id="mapFrame">
+                <div id="map-container"></div>
+                <div class="map-hud" id="mapHud">BERMUDA · VISTA TÁCTICA</div>
+                <div class="map-shade"></div>
+                <div class="map-status">Arrastra para mover · Rueda para zoom</div>
+                <div class="zoom-box">
+                    <button id="zoomOut" aria-label="Alejar" title="Alejar">−</button>
+                    <button id="zoomIn" aria-label="Acercar" title="Acercar">+</button>
+                    <button id="zoomReset" aria-label="Restablecer zoom" title="Restablecer vista">↺</button>
+                </div>
+            </div>
+
+            <aside class="tool-pop" id="toolPop">
+                <div class="pop-head">
+                    <strong id="popTitle">Ajustes de herramienta</strong>
+                    <button class="pop-close" id="popClose" aria-label="Cerrar">×</button>
+                </div>
+                <div class="setting">
+                    <label for="thickness">Grosor <b id="thicknessValue">4 px</b></label>
+                    <input id="thickness" type="range" min="1" max="60" value="4">
+                </div>
+                <div class="setting">
+                    <label>Color</label>
+                    <div class="color-row" id="swatches">
+                        <button class="color-swatch chosen" data-color="#36d879" style="background:#36d879" aria-label="Verde"></button>
+                        <button class="color-swatch" data-color="#00c8ed" style="background:#00c8ed" aria-label="Cian"></button>
+                        <button class="color-swatch" data-color="#ffcc33" style="background:#ffcc33" aria-label="Amarillo"></button>
+                        <button class="color-swatch" data-color="#ff5d5d" style="background:#ff5d5d" aria-label="Rojo"></button>
+                        <button class="color-swatch" data-color="#ffffff" style="background:#ffffff" aria-label="Blanco"></button>
+                        <input class="custom-color" type="color" id="customColor" value="#36d879" title="Color personalizado">
+                    </div>
+                </div>
+                <div class="pop-hint">Los ajustes se aplican a la herramienta seleccionada. Capas y zonas mantienen sus propios controles.</div>
+            </aside>
+        </section>
+
+        <aside class="right-panel">
+            <div class="panel-title">
+                <strong>Contenido del mapa</strong>
+                <small>CAPAS Y ZONAS</small>
+            </div>
+            <details class="accordion" name="panel-accordion" open>
+                <summary>Capas</summary>
+                <div class="accordion-body" id="layers-section"></div>
+            </details>
+            <details class="accordion" name="panel-accordion">
+                <summary>Agregados</summary>
+                <div class="accordion-body" id="added-layers-section"></div>
+            </details>
+            <details class="accordion" name="panel-accordion">
+                <summary>Zonas</summary>
+                <div class="accordion-body" id="zones-section"></div>
+            </details>
+        </aside>
+    </main>
+</div>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

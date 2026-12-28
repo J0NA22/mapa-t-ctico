@@ -47,6 +47,8 @@ export async function loadObjects(app, worldContainer, mapWidth, mapHeight, json
 
         let totalObjects = 0;
 
+        const bounds = CoordinateSystem.getBoundsForMap(jsonPath);
+
         for (const cat of jsonCategories) {
             const items = Array.isArray(data[cat]) ? data[cat] : [];
             objectCounts[cat] = items.length;
@@ -59,7 +61,7 @@ export async function loadObjects(app, worldContainer, mapWidth, mapHeight, json
             const iconPath = icons[cat] || 'icons/shop.png';
             const texture = await PIXI.Assets.load(iconPath);
             items.forEach(obj => {
-                const pos = CoordinateSystem.transform(obj.x, obj.z, mapWidth, mapHeight);
+                const pos = CoordinateSystem.transform(obj.x, obj.z, mapWidth, mapHeight, bounds);
                 const marker = new PIXI.Sprite(texture);
                 marker.anchor.set(0.5);
                 marker.position.set(pos.x, pos.y);

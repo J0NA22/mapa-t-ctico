@@ -9,7 +9,8 @@
     "vehiculos": 48,
     "lanzaderas": 0,
     "armeros": 25,
-    "botin": 2151
+    "botin": 2151,
+    "monedas": 70
   },
   "tiendas": [
     {
@@ -15828,6 +15829,498 @@
       "x": 741.36,
       "y": 11.099,
       "z": -203.58
+    }
+  ],
+  "monedas": [
+    {
+      "name": "Moneda (1)",
+      "source_scene": "replay",
+      "x": -170.66,
+      "y": 0,
+      "z": -219.23
+    },
+    {
+      "name": "Moneda (2)",
+      "source_scene": "replay",
+      "x": -551.8,
+      "y": 0,
+      "z": 210.79
+    },
+    {
+      "name": "Moneda (3)",
+      "source_scene": "replay",
+      "x": -555.23,
+      "y": 0,
+      "z": 65.33
+    },
+    {
+      "name": "Moneda (4)",
+      "source_scene": "replay",
+      "x": 309.68,
+      "y": 0,
+      "z": -417.14
+    },
+    {
+      "name": "Moneda (5)",
+      "source_scene": "replay",
+      "x": -300.7,
+      "y": 0,
+      "z": 501.73
+    },
+    {
+      "name": "Moneda (6)",
+      "source_scene": "replay",
+      "x": -325.5,
+      "y": 0,
+      "z": 328.68
+    },
+    {
+      "name": "Moneda (7)",
+      "source_scene": "replay",
+      "x": -366.22,
+      "y": 0,
+      "z": 343.37
+    },
+    {
+      "name": "Moneda (8)",
+      "source_scene": "replay",
+      "x": 531.5,
+      "y": 0,
+      "z": -499.55
+    },
+    {
+      "name": "Moneda (9)",
+      "source_scene": "replay",
+      "x": 3.57,
+      "y": 0,
+      "z": 58.35
+    },
+    {
+      "name": "Moneda (10)",
+      "source_scene": "replay",
+      "x": -177.65,
+      "y": 0,
+      "z": 136.98
+    },
+    {
+      "name": "Moneda (11)",
+      "source_scene": "replay",
+      "x": 356.91,
+      "y": 0,
+      "z": -120.8
+    },
+    {
+      "name": "Moneda (12)",
+      "source_scene": "replay",
+      "x": 525.74,
+      "y": 0,
+      "z": -558.35
+    },
+    {
+      "name": "Moneda (13)",
+      "source_scene": "replay",
+      "x": -73.75,
+      "y": 0,
+      "z": 615.37
+    },
+    {
+      "name": "Moneda (14)",
+      "source_scene": "replay",
+      "x": 351.42,
+      "y": 0,
+      "z": -265.39
+    },
+    {
+      "name": "Moneda (15)",
+      "source_scene": "replay",
+      "x": -33.49,
+      "y": 0,
+      "z": 579.01
+    },
+    {
+      "name": "Moneda (16)",
+      "source_scene": "replay",
+      "x": 628.78,
+      "y": 0,
+      "z": 106.53
+    },
+    {
+      "name": "Moneda (17)",
+      "source_scene": "replay",
+      "x": 684.72,
+      "y": 0,
+      "z": -205.17
+    },
+    {
+      "name": "Moneda (18)",
+      "source_scene": "replay",
+      "x": -292.99,
+      "y": 0,
+      "z": -477.33
+    },
+    {
+      "name": "Moneda (19)",
+      "source_scene": "replay",
+      "x": 587.39,
+      "y": 0,
+      "z": 185.94
+    },
+    {
+      "name": "Moneda (20)",
+      "source_scene": "replay",
+      "x": 287.72,
+      "y": 0,
+      "z": 315.48
+    },
+    {
+      "name": "Moneda (21)",
+      "source_scene": "replay",
+      "x": 508.72,
+      "y": 0,
+      "z": 472.38
+    },
+    {
+      "name": "Moneda (22)",
+      "source_scene": "replay",
+      "x": 153.27,
+      "y": 0,
+      "z": -140.7
+    },
+    {
+      "name": "Moneda (23)",
+      "source_scene": "replay",
+      "x": -87.87,
+      "y": 0,
+      "z": -207.39
+    },
+    {
+      "name": "Moneda (24)",
+      "source_scene": "replay",
+      "x": -119.38,
+      "y": 0,
+      "z": 577.47
+    },
+    {
+      "name": "Moneda (25)",
+      "source_scene": "replay",
+      "x": 469.61,
+      "y": 0,
+      "z": 538.03
+    },
+    {
+      "name": "Moneda (26)",
+      "source_scene": "replay",
+      "x": -327.33,
+      "y": 0,
+      "z": -4.87
+    },
+    {
+      "name": "Moneda (27)",
+      "source_scene": "replay",
+      "x": -136.66,
+      "y": 0,
+      "z": 157.57
+    },
+    {
+      "name": "Moneda (28)",
+      "source_scene": "replay",
+      "x": -415.63,
+      "y": 0,
+      "z": -430.52
+    },
+    {
+      "name": "Moneda (29)",
+      "source_scene": "replay",
+      "x": 553.2,
+      "y": 0,
+      "z": -341.56
+    },
+    {
+      "name": "Moneda (30)",
+      "source_scene": "replay",
+      "x": 347.77,
+      "y": 0,
+      "z": 433.65
+    },
+    {
+      "name": "Moneda (31)",
+      "source_scene": "replay",
+      "x": 279.182,
+      "y": 0,
+      "z": -153.38
+    },
+    {
+      "name": "Moneda (32)",
+      "source_scene": "replay",
+      "x": 610.96,
+      "y": 0,
+      "z": 143.93
+    },
+    {
+      "name": "Moneda (33)",
+      "source_scene": "replay",
+      "x": -128.8,
+      "y": 0,
+      "z": -308.71
+    },
+    {
+      "name": "Moneda (34)",
+      "source_scene": "replay",
+      "x": -76.93,
+      "y": 0,
+      "z": -131.96
+    },
+    {
+      "name": "Moneda (35)",
+      "source_scene": "replay",
+      "x": 369.83,
+      "y": 0,
+      "z": 323.82
+    },
+    {
+      "name": "Moneda (36)",
+      "source_scene": "replay",
+      "x": -320.9,
+      "y": 0,
+      "z": 399.81
+    },
+    {
+      "name": "Moneda (37)",
+      "source_scene": "replay",
+      "x": 568.39,
+      "y": 0,
+      "z": 139.9
+    },
+    {
+      "name": "Moneda (38)",
+      "source_scene": "replay",
+      "x": -506.97,
+      "y": 0,
+      "z": 161.12
+    },
+    {
+      "name": "Moneda (39)",
+      "source_scene": "replay",
+      "x": 254.57,
+      "y": 0,
+      "z": 496.07
+    },
+    {
+      "name": "Moneda (40)",
+      "source_scene": "replay",
+      "x": -92.339,
+      "y": 0,
+      "z": 399.26
+    },
+    {
+      "name": "Moneda (41)",
+      "source_scene": "replay",
+      "x": -313.88,
+      "y": 0,
+      "z": 194.77
+    },
+    {
+      "name": "Moneda (42)",
+      "source_scene": "replay",
+      "x": 192.39,
+      "y": 0,
+      "z": -115.01
+    },
+    {
+      "name": "Moneda (43)",
+      "source_scene": "replay",
+      "x": 344.42,
+      "y": 0,
+      "z": -231.92
+    },
+    {
+      "name": "Moneda (44)",
+      "source_scene": "replay",
+      "x": 515.53,
+      "y": 0,
+      "z": 138.747
+    },
+    {
+      "name": "Moneda (45)",
+      "source_scene": "replay",
+      "x": -483.17,
+      "y": 0,
+      "z": -106.28
+    },
+    {
+      "name": "Moneda (46)",
+      "source_scene": "replay",
+      "x": 146.66,
+      "y": 0,
+      "z": -519.66
+    },
+    {
+      "name": "Moneda (47)",
+      "source_scene": "replay",
+      "x": 10.45,
+      "y": 0,
+      "z": -530.13
+    },
+    {
+      "name": "Moneda (48)",
+      "source_scene": "replay",
+      "x": 348.51,
+      "y": 0,
+      "z": 154.17
+    },
+    {
+      "name": "Moneda (49)",
+      "source_scene": "replay",
+      "x": 11.11,
+      "y": 0,
+      "z": -77.65
+    },
+    {
+      "name": "Moneda (50)",
+      "source_scene": "replay",
+      "x": 193.703,
+      "y": 0,
+      "z": -416.43
+    },
+    {
+      "name": "Moneda (51)",
+      "source_scene": "replay",
+      "x": 580.18,
+      "y": 0,
+      "z": -465.07
+    },
+    {
+      "name": "Moneda (52)",
+      "source_scene": "replay",
+      "x": 85.302,
+      "y": 0,
+      "z": 493.266
+    },
+    {
+      "name": "Moneda (53)",
+      "source_scene": "replay",
+      "x": -99.0,
+      "y": 0,
+      "z": 47.89
+    },
+    {
+      "name": "Moneda (54)",
+      "source_scene": "replay",
+      "x": -108.52,
+      "y": 0,
+      "z": -484.2
+    },
+    {
+      "name": "Moneda (55)",
+      "source_scene": "replay",
+      "x": 100.38,
+      "y": 0,
+      "z": 210.77
+    },
+    {
+      "name": "Moneda (56)",
+      "source_scene": "replay",
+      "x": 215.97,
+      "y": 0,
+      "z": 38.91
+    },
+    {
+      "name": "Moneda (57)",
+      "source_scene": "replay",
+      "x": -326.81,
+      "y": 0,
+      "z": 107.493
+    },
+    {
+      "name": "Moneda (58)",
+      "source_scene": "replay",
+      "x": 141.91,
+      "y": 0,
+      "z": 233.45
+    },
+    {
+      "name": "Moneda (59)",
+      "source_scene": "replay",
+      "x": -248.78,
+      "y": 0,
+      "z": -280.9
+    },
+    {
+      "name": "Moneda (60)",
+      "source_scene": "replay",
+      "x": -50.28,
+      "y": 0,
+      "z": -189.73
+    },
+    {
+      "name": "Moneda (61)",
+      "source_scene": "replay",
+      "x": -380.36,
+      "y": 0,
+      "z": -370.4
+    },
+    {
+      "name": "Moneda (62)",
+      "source_scene": "replay",
+      "x": 608.43,
+      "y": 0,
+      "z": -200.93
+    },
+    {
+      "name": "Moneda (63)",
+      "source_scene": "replay",
+      "x": 556.98,
+      "y": 0,
+      "z": -228.68
+    },
+    {
+      "name": "Moneda (64)",
+      "source_scene": "replay",
+      "x": 565.44,
+      "y": 0,
+      "z": -124.58
+    },
+    {
+      "name": "Moneda (65)",
+      "source_scene": "replay",
+      "x": 395.72,
+      "y": 0,
+      "z": 491.23
+    },
+    {
+      "name": "Moneda (66)",
+      "source_scene": "replay",
+      "x": 66.888,
+      "y": 0,
+      "z": -555.745
+    },
+    {
+      "name": "Moneda (67)",
+      "source_scene": "replay",
+      "x": -506.97,
+      "y": 0,
+      "z": 113.94
+    },
+    {
+      "name": "Moneda (68)",
+      "source_scene": "replay",
+      "x": -307.84,
+      "y": 0,
+      "z": -433.24
+    },
+    {
+      "name": "Moneda (69)",
+      "source_scene": "replay",
+      "x": 179.87,
+      "y": 0,
+      "z": 228.09
+    },
+    {
+      "name": "Moneda (70)",
+      "source_scene": "replay",
+      "x": 142.46,
+      "y": 0,
+      "z": -151.73
     }
   ]
 }
