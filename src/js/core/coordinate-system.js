@@ -4,11 +4,10 @@ export class CoordinateSystem {
 
     static MAP_BOUNDS = {
         bermuda: { minX: -380, maxX: 1420, minZ: -790, maxZ: 1010 },
-        solara: { minX: -695, maxX: 760, minZ: -708, maxZ: 747 },
+        solara: { minX: -700, maxX: 780, minZ: -710, maxZ: 770 },
         kalahari: { minX: -700, maxX: 700, minZ: -700, maxZ: 700 },
-        nexterra: { minX: -600, maxX: 600, minZ: -600, maxZ: 600 },
-        // Purgatorio (calibrado con imagen real y purgatorio_points.json)
-        purgatorio: { minX: -1030, maxX: 825, minZ: -1060, maxZ: 730 }
+        nexterra: { minX: -620, maxX: 620, minZ: -620, maxZ: 620 },
+        purgatorio: { minX: -987, maxX: 813, minZ: -1067, maxZ: 733 }
     };
 
     static getBoundsForMap(mapKey = 'bermuda') {
